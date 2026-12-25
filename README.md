@@ -1,63 +1,67 @@
 # backlogged
 
-Мини-тулкит для выгрузки своей игровой библиотеки с [Backloggd](https://www.backloggd.com) —
-сохраняет карточки игр в JSON и делает из них аккуратные txt-списки названий.
+A small toolkit for exporting your game library from [Backloggd](https://www.backloggd.com) —
+scrapes game cards into JSON and turns them into clean txt lists of titles.
 
-## Состав
+## Layout
 
 ```
 tools/
-  backloggd_scraper.js  — сниппет для консоли браузера (сбор данных со страницы Backloggd)
-  extract_titles.py     — из JSON-выгрузки делает txt с уникальными названиями
-exports/                — сюда складываются ваши выгрузки (папка в .gitignore — данные не публикуются)
+  backloggd_scraper.js  — browser console snippet (collects data from a Backloggd page)
+  extract_titles.py     — turns a JSON export into a txt list of unique titles
+exports/                — your exports go here (gitignored)
 ```
 
-## Как пользоваться
+## Usage
 
-### Шаг 1. Выгрузить библиотеку со Backloggd
+### Step 1. Export your library from Backloggd
 
-1. Залогиньтесь и откройте страницу со списком игр на своём профиле
-   (бэклог, пройденные, список и т.п. — любую сетку с карточками игр).
-2. Откройте консоль разработчика: `F12` → вкладка **Console**
-   (в Firefox может потребоваться ввести `allow pasting`, чтобы разрешили вставку).
-3. Скопируйте содержимое `tools/backloggd_scraper.js`, вставьте в консоль, нажмите **Enter**.
-4. Браузер скачает файл `backlogged-games.json` — все игры, видимые на этой странице,
-   с названием, ссылкой, обложкой, статусом, оценкой и метками (backlog/wishlist/like).
+1. Log in and open a page with your games grid
+   (played, playing, backlog, wishlist — any list on your profile).
+2. Open the developer console: `F12` → **Console**
+   (in Firefox you may need to type `allow pasting` first).
+3. Paste the contents of `tools/backloggd_scraper.js` into the console and press **Enter**.
+4. The browser downloads a JSON file with every game visible on that page:
+   title, URL, cover, status, rating and flags (backlog / wishlist / liked).
 
-Дубликаты в пределах страницы убираются автоматически. Если библиотека разбита на
-несколько страниц — повторите на каждой и потом объедините JSON-массивы
-(или переименуйте файлы, чтобы не перезаписать друг друга).
+The file is named automatically after the page URL:
 
-### Шаг 2. Положить выгрузку в exports/
+| Page | Downloaded file |
+|---|---|
+| `/u/<user>/games/played/` | `backloggd-<user>-played.json` |
+| `/u/<user>/games/playing/` | `backloggd-<user>-playing.json` |
+| `/u/<user>/games/backlog/` | `backloggd-<user>-backlog.json` |
+| `/u/<user>/games/wishlist/` | `backloggd-<user>-wishlist.json` |
 
-Переместите скачанный `backlogged-games.json` в папку `exports/`.
-Удобно переименовать под смысл, например:
+Duplicates within a page are removed automatically. If your library spans multiple
+pages, repeat on each page — the filenames stay the same, so merge the JSON arrays
+or keep the pages as separate files.
 
-```
-exports/backlogged-games-backlog.json     (мой бэклог)
-exports/backlogged-games-completed.json   (пройденные)
-```
+### Step 2. Move the download into exports/
 
-### Шаг 3. Получить список названий
+Drop the downloaded file into the `exports/` folder. No renaming needed —
+the scraper already named it after the list it came from.
+
+### Step 3. Get the list of titles
 
 ```bash
 cd backlogged
-python tools/extract_titles.py exports/backlogged-games-completed.json
-# Готово: 408 уникальных названий (всего записей: 408)
-# Сохранено: exports/backlogged-games-completed_titles.txt
+python tools/extract_titles.py exports/backloggd-Exave88-played.json
+# Done: 408 unique titles (408 records total)
+# Saved: exports/backloggd-Exave88-played_titles.txt
 ```
 
-Можно указать имя результата вручную:
+You can also pass the output filename explicitly:
 
 ```bash
-python tools/extract_titles.py exports/backlogged-games-backlog.json exports/my_backlog.txt
+python tools/extract_titles.py exports/backloggd-Exave88-backlog.json exports/my_backlog.txt
 ```
 
-Дубликаты удаляются с сохранением исходного порядка.
+Duplicates are removed while preserving the original order.
 
-## Формат данных
+## Data format
 
-Каждая запись в JSON выглядит так:
+Each JSON record looks like this:
 
 ```json
 {
@@ -76,18 +80,13 @@ python tools/extract_titles.py exports/backlogged-games-backlog.json exports/my_
 }
 ```
 
-Скрипт `extract_titles.py` использует только поле `title`, остальные — для истории.
+`extract_titles.py` only uses the `title` field; the rest is kept for reference.
 
-## Приватность
+## Requirements
 
-Папка `exports/` добавлена в `.gitignore`: ваши выгрузки (названия игр, ссылки,
-id записей, даты) никогда не попадут в репозиторий. Публикуются только сами скрипты.
+- Any modern browser (Step 1)
+- Python 3.6+ (Step 3)
 
-## Требования
-
-- Любой современный браузер (для шага 1)
-- Python 3.6+ (для шага 3)
-
-## Лицензия
+## License
 
 [MIT](LICENSE)

@@ -25,12 +25,24 @@
   });
 
   const uniqueGames = Array.from(new Map(games.map((g) => [g.id, g])).values());
+
+  // Name the file after the URL: /u/<user>/games/<list>/ -> backloggd-<user>-<list>.json
+  const seg = location.pathname.split('/').filter(Boolean);
+  const ui = seg.indexOf('u');
+  const user = ui >= 0 && seg[ui + 1] ? seg[ui + 1] : 'user';
+  const rest = ui >= 0 ? seg.slice(ui + 2) : [];
+  const gi = rest.indexOf('games');
+  let list = 'library';
+  if (gi >= 0 && rest[gi + 1]) list = rest[gi + 1];
+  else if (rest.length) list = rest[0];
+  const filename = `backloggd-${user}-${list}.json`;
+
   const blob = new Blob([JSON.stringify(uniqueGames, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'backlogged-games.json';
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
-  console.log('Сохранено игр:', uniqueGames.length);
+  console.log('Сохранено игр:', uniqueGames.length, '->', filename);
 }
