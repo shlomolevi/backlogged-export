@@ -8,19 +8,23 @@
     // 1. Scroll to the bottom until no new cards appear (the grid is lazy-loaded)
     let lastCount = -1;
     let stable = 0;
-    for (;;) {
+    for (let i = 0; i < 200; i++) {
       window.scrollTo(0, document.body.scrollHeight);
-      await sleep(800);
+      await sleep(1200);
       const count = document.querySelectorAll('.card.game-cover[game_id]').length;
       if (count === lastCount) {
-        if (++stable >= 2) break;
+        // give the loader a second chance before giving up
+        await sleep(1500);
+        const recount = document.querySelectorAll('.card.game-cover[game_id]').length;
+        if (recount === lastCount && ++stable >= 2) break;
+        if (recount !== lastCount) stable = 0;
       } else {
         stable = 0;
       }
       lastCount = count;
     }
     window.scrollTo(0, 0);
-    await sleep(200);
+    await sleep(300);
 
     // 2. Scrape visible cards
     const cards = document.querySelectorAll('.card.game-cover[game_id]');
