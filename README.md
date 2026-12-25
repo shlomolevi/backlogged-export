@@ -34,10 +34,12 @@ The file is named automatically after the page URL:
 | `/u/<user>/games/wishlist/` | `backloggd-<user>-wishlist.json` |
 
 Duplicates within a page are removed automatically. The snippet **auto-scrolls the
-page to the bottom first** to force every card to load, then exports — scrolling
-manually is not needed. If your library spans multiple pages, repeat the snippet
-on each page; the filenames stay the same, so merge the JSON arrays or keep the
-pages as separate files.
+page to the bottom first** to force every lazy-loaded card to appear, then exports —
+no manual scrolling needed. The scroll loop takes a while on large libraries:
+keep the tab in the foreground and wait until the JSON file is downloaded.
+If your library spans multiple pages, repeat the snippet on each page; the
+filenames stay the same, so merge the JSON arrays or keep the pages as
+separate files.
 
 ### Step 2. Move the download into exports/
 
