@@ -1,0 +1,9 @@
+# Личные экспорты данных (игровые библиотеки, ссылки, id) — не публикуются
+exports/
+
+# Мусор
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
