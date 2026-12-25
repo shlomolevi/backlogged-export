@@ -37,6 +37,10 @@ Duplicates within a page are removed automatically. If your library spans multip
 pages, repeat on each page — the filenames stay the same, so merge the JSON arrays
 or keep the pages as separate files.
 
+> **Note:** the games grid loads lazily as you scroll. Scroll all the way down
+> until every game is visible *before* pasting the snippet — otherwise only the
+> loaded cards will be exported.
+
 ### Step 2. Move the download into exports/
 
 Drop the downloaded file into the `exports/` folder. No renaming needed —
