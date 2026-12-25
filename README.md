@@ -33,13 +33,11 @@ The file is named automatically after the page URL:
 | `/u/<user>/games/backlog/` | `backloggd-<user>-backlog.json` |
 | `/u/<user>/games/wishlist/` | `backloggd-<user>-wishlist.json` |
 
-Duplicates within a page are removed automatically. If your library spans multiple
-pages, repeat on each page — the filenames stay the same, so merge the JSON arrays
-or keep the pages as separate files.
-
-> **Note:** the games grid loads lazily as you scroll. Scroll all the way down
-> until every game is visible *before* pasting the snippet — otherwise only the
-> loaded cards will be exported.
+Duplicates within a page are removed automatically. The snippet **auto-scrolls the
+page to the bottom first** to force every card to load, then exports — scrolling
+manually is not needed. If your library spans multiple pages, repeat the snippet
+on each page; the filenames stay the same, so merge the JSON arrays or keep the
+pages as separate files.
 
 ### Step 2. Move the download into exports/
 
